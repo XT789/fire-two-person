@@ -1,0 +1,1200 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火柴人双人对战游戏 - 时间记录版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>火柴人双人对战游戏</h1>
+            <p>使用键盘控制火柴人进行对战！先将对方生命值降为0的玩家获胜。</p>
+        </div>
+
+        <!-- 游戏模式选择界面 -->
+        <div class="game-mode-select" id="gameModeSelect">
+            <h2>🎮 游戏模式选择</h2>
+            <div class="game-mode-options">
+                <div class="game-mode-btn active" data-mode="120">
+                    <div class="mode-icon">⚔️</div>
+                    <div class="mode-name">标准模式</div>
+                    <div class="mode-duration">游戏时长: 120秒</div>
+                    <div class="mode-desc">经典对战，节奏紧凑</div>
+                </div>
+                <div class="game-mode-divider">|</div>
+                <div class="game-mode-btn" data-mode="180">
+                    <div class="mode-icon">🔥</div>
+                    <div class="mode-name">扩展模式</div>
+                    <div class="mode-duration">游戏时长: 180秒</div>
+                    <div class="mode-desc">更长对战，更多策略</div>
+                </div>
+                <div class="game-mode-divider">|</div>
+                <div class="game-mode-btn" data-mode="300">
+                    <div class="mode-icon">💥</div>
+                    <div class="mode-name">觉醒大乱斗</div>
+                    <div class="mode-duration">游戏时长: 300秒</div>
+                    <div class="mode-desc">极限挑战，终极对决</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏模式介绍时间线界面 -->
+        <div class="game-mode-timeline active" id="gameModeTimeline">
+            <h2>📊 游戏阶段时间线</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-items-container">
+                    <div class="timeline-item phase-1" id="timelinePhase1">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">0 - 20秒</div>
+                        <div class="timeline-title">初始阶段</div>
+                        <div class="timeline-desc" id="timelinePhase1Desc">能量回复速度：<span class="timeline-highlight">2点/秒</span>。双方玩家开始对战，熟悉操作和对手的战斗风格。</div>
+                    </div>
+
+                    <div class="timeline-item phase-2" id="timelinePhase2">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">20 - 40秒</div>
+                        <div class="timeline-title">发展阶段</div>
+                        <div class="timeline-desc" id="timelinePhase2Desc">能量回复速度提升至：<span class="timeline-highlight">5点/秒</span>。战斗节奏加快，技能释放更加频繁。</div>
+                    </div>
+
+                    <div class="timeline-item phase-3" id="timelinePhase3">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">40 - 60秒</div>
+                        <div class="timeline-title">强化阶段</div>
+                        <div class="timeline-desc" id="timelinePhase3Desc">能量回复速度提升至：<span class="timeline-highlight">10点/秒</span>。双方玩家每10秒获得30点生命值、30点能量值、30点护盾值。</div>
+                    </div>
+
+                    <div class="timeline-item phase-4" id="timelinePhase4">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">60 - 90秒</div>
+                        <div class="timeline-title">狂暴阶段</div>
+                        <div class="timeline-desc" id="timelinePhase4Desc">能量回复速度提升至：<span class="timeline-highlight">20点/秒</span>。<strong>狂暴模式</strong>开启！双方玩家每8秒获得50点生命值、50点能量值、30点护盾值。</div>
+                    </div>
+
+                    <div class="timeline-item phase-5" id="timelinePhase5">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">90 - 120秒</div>
+                        <div class="timeline-title">终极阶段</div>
+                        <div class="timeline-desc" id="timelinePhase5Desc">能量回复速度提升至：<span class="timeline-highlight">30点/秒</span>。<strong>随机BUFF</strong>刷新！双方玩家每6秒获得50点生命值、50点能量值、50点护盾值。</div>
+                    </div>
+
+                    <div class="timeline-item phase-6" id="phase6Item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time" id="timelinePhase6Time">120 - 180秒</div>
+                        <div class="timeline-title" id="timelinePhase6Title">决胜阶段</div>
+                        <div class="timeline-desc" id="timelinePhase6Desc">仅扩展模式可用。能量回复速度提升至：<span class="timeline-highlight">35点/秒</span>。<strong>觉醒BUFF</strong>选择！双方玩家每5秒获得70点生命值、50点能量值、70点护盾值。</div>
+                    </div>
+
+                    <div class="timeline-item phase-7" id="phase7Item" style="display: none;">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time" id="timelinePhase7Time">180 - 300秒</div>
+                        <div class="timeline-title" id="timelinePhase7Title">最终阶段</div>
+                        <div class="timeline-desc" id="timelinePhase7Desc">仅觉醒大乱斗模式可用。能量回复速度提升至：<span class="timeline-highlight">40点/秒</span>。双方玩家伤害+30%，每5秒获得70点生命值、50点能量值、100点护盾值。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 角色介绍界面 -->
+        <div class="buff-intro-container" id="buffIntroContainer">
+            <h2>📖 角色介绍</h2>
+            <div class="buff-intro-tabs">
+                <div class="buff-intro-tab active" data-tab="basic">
+                    <span class="tab-icon">⚔️</span>
+                    <span class="tab-name">基础BUFF</span>
+                </div>
+                <div class="buff-intro-tab-divider">|</div>
+                <div class="buff-intro-tab" data-tab="random">
+                    <span class="tab-icon">🎲</span>
+                    <span class="tab-name">随机BUFF</span>
+                </div>
+                <div class="buff-intro-tab-divider">|</div>
+                <div class="buff-intro-tab" data-tab="awakening">
+                    <span class="tab-icon">⚡</span>
+                    <span class="tab-name">觉醒BUFF</span>
+                </div>
+            </div>
+
+            <!-- 基础BUFF介绍 -->
+            <div class="buff-intro-content active" id="basicBuffContent">
+                <div class="buff-card-grid">
+                    <div class="buff-intro-card" data-buff="machinegun">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🔫</span>
+                            <h3>机关枪手</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">780</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">230</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">360</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">240</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">60/颗</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">1s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">40能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">2s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">10%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🔫 角色特性：</span>
+                            <p>不同时发射3颗子弹，子弹发射间隔0.2s，连续发射火力强劲</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="immortal">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🛡️</span>
+                            <h3>不死战士</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">930</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">200</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">300</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">360</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">40能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">100</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">2s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">30%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">20</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">✨ 角色特性：</span>
+                            <p>回复后加速1.5s(移速+80)，保底机制(生命&lt;100触发，回复80能量+免伤60%持续3s，触发CD:5s，CD在效果结束后开始计时)</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="assassin">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">⚔️</span>
+                            <h3>暗影杀手</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">630</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">240</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">530</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">挥剑速度：</span><span class="stat-value">300</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">90</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">25能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.9s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">30能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">30</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">0.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">20%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">1.5</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">👤 角色特性：</span>
+                            <p>激光剑(80像素半径，±60°，伤害80)，攻击后加速0.7s(移速+80)，砍中回复20生命</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="ghostknight">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">👻</span>
+                            <h3>魅影骑士</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">850</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">290</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">440</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">280</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">80(火)/50(冰)</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.7s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">50能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">90</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">1.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">20%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🔥 角色特性：</span>
+                            <p>攻击后加速1s(移速+60)，火矛/冰矛(3发扇形±7°)，冰矛扣50生命+30能量并减缓30%移速(持续1.5s)</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="sniper">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🎯</span>
+                            <h3>裂空神射手</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">760</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">260</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">380</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">260</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">50</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.7s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">40能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">1.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">10%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🏹 角色特性：</span>
+                            <p>攻击后加速0.8s(移速+60)，4发扇形(角度4°，15°，-4°，-15°)，精准射击覆盖广</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="starbreaker">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">⭐</span>
+                            <h3>六芒星裁者</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">800</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">310</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">360</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">350</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">60</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">12能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">30能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">1.7s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">15%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">✦ 角色特性：</span>
+                            <p>6方向延时发射(间隔0.06s)，攻击后加速0.8s(移速+90)</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="boomerangthrower">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🪃</span>
+                            <h3>回旋镖投手</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">710</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">240</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">350</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回旋镖速度：</span><span class="stat-value">100</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">35/个</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">18能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.9s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">30能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">2s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">10%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🪃 角色特性：</span>
+                            <p>发射2个回旋镖(间隔0.3s)，飞行650px后直线返回</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="goldshield">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🛡️</span>
+                            <h3>金盾战神</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">870</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">340</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">370/270</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">330</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">80/60</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">40能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">80</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">1.7s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">10%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0/10</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🛡️ 角色特性：</span>
+                            <p>双形态(B键切换)：攻击形态-金色盾牌(2.5倍大小伤害80)移动700px后停留0.2s反弹，攻击加速0.8s(移速+60)；防御形态-受到0.8倍伤害，长按攻击反弹子弹(速度210，2倍伤害)，回复5生命/秒消耗20能量/秒，暗影杀手/铁拳宗师攻击反弹1倍伤害，点攻击发射普通子弹(伤害60)</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="bomber">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">💣</span>
+                            <h3>炸弹兵</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">750</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">260</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">360</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">子弹速度：</span><span class="stat-value">270</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">50/80/110</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">15能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">0.6s/0.8s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">40能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">70</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">1.8s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">10%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">💣 角色特性：</span>
+                            <p>每释放一次攻击都有1s的加速(当前移速+60)。双形态(E键切换)：(1)投掷模式：攻击CD:0.6s，向前方800像素以抛物线路径投掷小炸弹，飞行途中碰到敌方造成50伤害，到达终点则以自身100像素为半径爆炸，范围内敌人受到80伤害。(2)放置模式：攻击CD:0.8s，在脚底下放置定时炸弹，2s倒计时后爆炸，以自身130像素为半径，敌人受到110伤害和减少30能量值。</p>
+                        </div>
+                    </div>
+
+                    <div class="buff-intro-card" data-buff="ironfist">
+                        <div class="buff-intro-header">
+                            <span class="buff-icon">🥊</span>
+                            <h3>铁拳宗师</h3>
+                        </div>
+                        <div class="buff-intro-body">
+                            <div class="buff-stat-row"><span class="stat-label">生命值：</span><span class="stat-value">690</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">能量值：</span><span class="stat-value">270</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">基础移速：</span><span class="stat-value">450</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">出拳速度：</span><span class="stat-value">0.3s/0.6s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击伤害：</span><span class="stat-value">40</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击消耗：</span><span class="stat-value">60能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">攻击CD：</span><span class="stat-value">2s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复消耗：</span><span class="stat-value">30能量</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复量：</span><span class="stat-value">30</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">回复CD：</span><span class="stat-value">0.8s</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击率：</span><span class="stat-value">15%</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">暴击倍率：</span><span class="stat-value">2</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">防御力：</span><span class="stat-value">0</span></div>
+                            <div class="buff-stat-row"><span class="stat-label">免伤率：</span><span class="stat-value">0%</span></div>
+                        </div>
+                        <div class="buff-special">
+                            <span class="special-title">🥊 角色特性：</span>
+                            <p>连续向前方130像素出拳5次，前4次出拳间隔0.3s，第4次出拳结束后蓄力0.6s，发出第5次重拳，伤害翻倍并击退敌方100像素（若将对方打到边界则眩晕0.8s）。每受到3次攻击，第4次只受50%伤害。每打到对方一拳，回复8点能量。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 随机BUFF介绍 -->
+            <div class="buff-intro-content" id="randomBuffContent">
+                <div class="random-buff-cards">
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">🔥</div>
+                        <h3>增伤神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">伤害 +40%</span>
+                        </div>
+                        <p class="random-buff-desc">提升攻击伤害，让每一次攻击都更加致命。</p>
+                    </div>
+
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">💚</div>
+                        <h3>回复神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">每0.5秒回复15生命</span>
+                        </div>
+                        <p class="random-buff-desc">持续回复生命值，增强持续作战能力。</p>
+                    </div>
+
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">⚡</div>
+                        <h3>飞速神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">移速 +120</span>
+                        </div>
+                        <p class="random-buff-desc">提升移动速度，灵活走位难以捕捉。</p>
+                    </div>
+
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">⚔️</div>
+                        <h3>攻速神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">攻击CD -40%</span>
+                        </div>
+                        <p class="random-buff-desc">减少攻击冷却，提升攻击频率。</p>
+                    </div>
+
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">🛡️</div>
+                        <h3>免伤神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">受到伤害 -27%</span>
+                        </div>
+                        <p class="random-buff-desc">减少受到的伤害，增强生存能力。</p>
+                    </div>
+
+                    <div class="random-buff-intro-card">
+                        <div class="random-buff-icon">💥</div>
+                        <h3>暴击神力</h3>
+                        <div class="random-buff-effect">
+                            <span class="effect-label">效果：</span>
+                            <span class="effect-value">暴击率 +50%</span>
+                        </div>
+                        <p class="random-buff-desc">大幅提升暴击率，增加输出爆发力。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 觉醒BUFF介绍 -->
+            <div class="buff-intro-content" id="awakeningBuffContent">
+                <!-- 角色选择框 -->
+                <div class="awakening-role-selector">
+                    <label for="awakeningRoleSelect">选择角色：</label>
+                    <select id="awakeningRoleSelect" onchange="filterAwakeningBuffs(this.value)">
+                        <option value="all">全部角色</option>
+                        <option value="machinegun">🔫 机关枪手</option>
+                        <option value="immortal">🛡️ 不死战士</option>
+                        <option value="assassin">⚔️ 暗影杀手</option>
+                        <option value="ghostknight">👻 魅影骑士</option>
+                        <option value="sniper">🎯 裂空神射手</option>
+                        <option value="starbreaker">⭐ 六芒星裁者</option>
+                        <option value="boomerang">🪃 回旋镖投手</option>
+                        <option value="goldshield">🛡️ 金盾战神</option>
+                        <option value="bomber">💣 炸弹兵</option>
+                    </select>
+                </div>
+                
+                <div class="awakening-section" data-role="machinegun">
+                    <h3 class="awakening-role-title">🔫 机关枪手 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）无限火力</div>
+                            <p>攻击消耗：8点能量，攻击CD减少50%，子弹速度+30，伤害+30%，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）突突突突</div>
+                            <p>不同时发射4颗子弹，子弹发射间隔0.12s，子弹速度+60，伤害+50%，攻击CD减少20%，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）火箭弹手</div>
+                            <p>攻击CD减少20%。攻击方式改为发射一个火箭弹，向前方移动600像素后爆炸，以火箭弹自身为中心，向9个方向射出小火箭弹(0°，40°，80°，120°，160°，200°，240°，280°，320°)，大火箭弹伤害200，小火箭弹伤害80，速度均为210，火箭弹伤害可以获得增伤效果</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="immortal">
+                    <h3 class="awakening-role-title">🛡️ 不死战士 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）保证不死</div>
+                            <p>最大生命值提升5%，每0.5秒回复5点生命值（可与回复神力叠加），保底机制触发的生命值为200，持续时间为5s，触发CD为7s，回复CD减少20%，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）血量多多</div>
+                            <p>最大生命值提升10%，回复CD减少20%，回复量+30%，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）转防为攻</div>
+                            <p>移速+120，攻击CD减少50%，攻击伤害+20%，暴击率+20%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="assassin">
+                    <h3 class="awakening-role-title">⚔️ 暗影杀手 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）幻影</div>
+                            <p>移速+90（可与移速神力叠加），伤害+20%，免伤+10%，暴击率+20%，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）超长神剑</div>
+                            <p>激光剑（变金色）的攻击范围：以自己为中心，180像素长度为半径，伤害+20%，攻击cd减少30%（可与攻速神力叠加），其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）旋转陀螺</div>
+                            <p>攻击方式改为：以自己为中心，向前方上180°下180°为攻击范围，免伤+20%，攻击cd减少50%（可与攻速神力叠加），其余不变。动作展示：按“攻击”后，人物拿着激光剑旋转一圈（激光剑碰到人才能造成伤害）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="ghostknight">
+                    <h3 class="awakening-role-title">👻 魅影骑士 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）火之使者</div>
+                            <p>火矛伤害增加20%，并增加灼烧效果，灼烧效果：每0.5s扣对方20点生命值，持续2.5s，cd2s。灼烧效果结束后再开始倒计时，其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）冰封战神</div>
+                            <p>冰矛伤害：扣对手80生命值和80能量值（可与增伤神力叠加），并减缓敌方当前移速的50%（持续1.5s）（对方脚底显示蓝色小冰晶），其余不变</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）飞燕巨龙</div>
+                            <p>人物显示改成一只东方龙（颜色和玩家颜色一致），最大生命值+10%，最大能量值+10%，移速+60（可与移速神力叠加），攻击cd减少30%，其余不变</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="sniper">
+                    <h3 class="awakening-role-title">🎯 裂空神射手 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）万箭齐发</div>
+                            <p>分别向6方向发射一颗子弹，角度分别为2°，7°，12°，-2°，-7°，-12°，伤害+30%，攻击cd减少30%</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）回复之箭</div>
+                            <p>人物显示改成手持绿色大弓箭，子弹以玩家颜色为箭身、绿色为箭头，若我方子弹命中敌方，自身回复50生命值和20能量，伤害+30%，攻击cd减少20%</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）超级之弩</div>
+                            <p>人物显示改成手持金色诸葛弩，子弹以玩家颜色为箭身、金色为箭头，子弹速度360，伤害+60%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="starbreaker">
+                    <h3 class="awakening-role-title">⭐ 六芒星裁者 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）阿弥陀佛</div>
+                            <p>以自身为中心，脚底释放以100像素为半径的金色光圈(圈内显示金色五角星)，免伤+20%，光圈持续0.6s，伤害90(可与增伤神力叠加)，移速+90，一个光圈只能打出一次伤害</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）星之使者</div>
+                            <p>回复cd减少20%，伤害+20%，攻击cd减少20%，每0.5秒回复10点生命值，发射的子弹变成五角星⭐️(与玩家颜色一致)</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）行星飞船</div>
+                            <p>最大生命值提升10%，人物显示变成一艘外星飞船(与玩家颜色一致)，子弹变为激光(与玩家颜色一致)，攻击方式：连续向前方发射2道激光，每道激光间隔0.15s，移速+100，激光伤害80(可与增伤神力叠加)，攻击cd减少40%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="boomerang">
+                    <h3 class="awakening-role-title">🪃 回旋镖投手 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）越多越好</div>
+                            <p>以自己为中心，发射三个回旋镖(发射间隔0.2s)，以弧形轨迹飞出，离自己500像素后直线飞回自身位置(一个回旋镖对对手只能造成一次伤害)</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）越快越好</div>
+                            <p>回旋镖速度：180，伤害+20%，攻击cd减少50%，移速+60</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）超强回旋镖</div>
+                            <p>回旋镖变大至原来的1.6倍，伤害+30%，攻击cd减少20%，若回旋镖命中人，则自身回复40点生命值</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="goldshield">
+                    <h3 class="awakening-role-title">🛡️ 金盾战神 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）反弹反弹</div>
+                            <p>防御形态：长按攻击键时，自身受到敌方原伤害的0.3倍，每1秒回复15点生命值，每秒消耗25点能量，回复cd减少20%，反弹伤害3倍</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）明哲保身</div>
+                            <p>触发CD：6s，当自身血量低至120时，扣除自身300能量值并触发无敌状态2s(不受任何伤害)，回复量+10%，回复cd减少20%，只有当无敌状态结束时才开始触发cd倒计时</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）飞盾战士</div>
+                            <p>攻击形态下分别向4个方向发射一个金色小盾牌，角度分别为3°，10°，-3°，-10°，伤害+20%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section" data-role="bomber">
+                    <h3 class="awakening-role-title">💣 炸弹兵 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）连环炸弹</div>
+                            <p>移速+60，攻击cd减少20%，投掷模式下连续扔2个小炸弹，每个炸弹伤害提升30%，间隔0.22s，若炸到敌方自身回复30点生命值</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）定时爆破</div>
+                            <p>放置模式下定时炸弹倒计时1.5s，移速+90，伤害+20%，攻击cd减少20%，爆炸半径220像素，伤害110*(1+0.2+增伤神力)，减少90能量值</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）炸弹附体（自爆）</div>
+                            <p>生命值低于200时进入自爆状态(cd:8s)，消耗全部能量，玩家变成大炸弹（颜色与玩家一致，显示白色倒计时），移速+90，持续3秒后爆炸，爆炸半径300像素，造成自身当前生命值70%的伤害，自爆状态下免伤+40%，每0.5秒回复20点生命值，CD从自爆结束后开始倒计时</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="awakening-section">
+                    <h3 class="awakening-role-title">🥊 铁拳宗师 觉醒buff</h3>
+                    <div class="awakening-buff-list">
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（1）狂暴之拳</div>
+                            <p>移速+60，攻击伤害+30%，攻击cd减少20%，出拳间隔减少30%，第5拳伤害+50%，暴击率+30%</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（2）钢铁之躯</div>
+                            <p>最大生命值+10%，最大能量值+20%，免伤+15%，攻击CD减少20%，每命中一拳回复10点生命值</p>
+                        </div>
+                        <div class="awakening-buff-item">
+                            <div class="awakening-buff-name">（3）火星大力拳</div>
+                            <p>攻击范围+30%（130px→169px），攻击伤害+50%，第5拳变成向前发射一个大拳头，大拳头打中对方的击退效果提升至150像素，眩晕时长提升至2s</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="fullscreen-btn" id="fullscreenBtn">全屏模式</button>
+
+        <div class="time-display" style="display: none;" id="timeDisplay">
+            <div class="time-card">
+                <div class="time-label">游戏开始时间</div>
+                <div class="time-value" id="gameStartTime">--:--:--</div>
+            </div>
+            <div class="time-card">
+                <div class="time-label">游戏持续时间</div>
+                <div class="time-value" id="gameDuration">00:00</div>
+            </div>
+            <div class="time-card" id="gameModeCard">
+                <div class="time-label">当前游戏模式</div>
+                <div class="time-value" id="gameModeDisplay">标准模式</div>
+            </div>
+            <div class="time-card" id="energyRecoveryCard">
+                <div class="time-label">能量回复速度</div>
+                <div class="time-value" id="energyRecoveryRate">2点/秒</div>
+            </div>
+        </div>
+        
+        <div class="buff-selection">
+            <div class="buff-panel player1-buff">
+                <div class="buff-title">
+                    <span>玩家一选择BUFF</span>
+                </div>
+                <div class="buff-options">
+                    <div class="buff-option" data-buff="machinegun" data-player="1">
+                        <span class="buff-icon">🔫</span>
+                        <span class="buff-name">机关枪手</span>
+                    </div>
+                    <div class="buff-option" data-buff="immortal" data-player="1">
+                        <span class="buff-icon">🛡️</span>
+                        <span class="buff-name">不死战士</span>
+                    </div>
+                    <div class="buff-option" data-buff="assassin" data-player="1">
+                        <span class="buff-icon">⚔️</span>
+                        <span class="buff-name">暗影杀手</span>
+                    </div>
+                    <div class="buff-option" data-buff="ghostknight" data-player="1">
+                        <span class="buff-icon">👻</span>
+                        <span class="buff-name">魅影骑士</span>
+                    </div>
+                    <div class="buff-option" data-buff="sniper" data-player="1">
+                        <span class="buff-icon">🎯</span>
+                        <span class="buff-name">裂空神射手</span>
+                    </div>
+                    <div class="buff-option" data-buff="starbreaker" data-player="1">
+                        <span class="buff-icon">⭐</span>
+                        <span class="buff-name">六芒星裁者</span>
+                    </div>
+                    <div class="buff-option" data-buff="boomerangthrower" data-player="1">
+                        <span class="buff-icon">🪃</span>
+                        <span class="buff-name">回旋镖投手</span>
+                    </div>
+                    <div class="buff-option" data-buff="goldshield" data-player="1">
+                        <span class="buff-icon">🛡️</span>
+                        <span class="buff-name">金盾战神</span>
+                    </div>
+                    <div class="buff-option" data-buff="bomber" data-player="1">
+                        <span class="buff-icon">💣</span>
+                        <span class="buff-name">炸弹兵</span>
+                    </div>
+                    <div class="buff-option" data-buff="ironfist" data-player="1">
+                        <span class="buff-icon">🥊</span>
+                        <span class="buff-name">铁拳宗师</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buff-panel player2-buff">
+                <div class="buff-title">
+                    <span>玩家二选择BUFF</span>
+                </div>
+                <div class="buff-options">
+                    <div class="buff-option" data-buff="machinegun" data-player="2">
+                        <span class="buff-icon">🔫</span>
+                        <span class="buff-name">机关枪手</span>
+                    </div>
+                    <div class="buff-option" data-buff="immortal" data-player="2">
+                        <span class="buff-icon">🛡️</span>
+                        <span class="buff-name">不死战士</span>
+                    </div>
+                    <div class="buff-option" data-buff="assassin" data-player="2">
+                        <span class="buff-icon">⚔️</span>
+                        <span class="buff-name">暗影杀手</span>
+                    </div>
+                    <div class="buff-option" data-buff="ghostknight" data-player="2">
+                        <span class="buff-icon">👻</span>
+                        <span class="buff-name">魅影骑士</span>
+                    </div>
+                    <div class="buff-option" data-buff="sniper" data-player="2">
+                        <span class="buff-icon">🎯</span>
+                        <span class="buff-name">裂空神射手</span>
+                    </div>
+                    <div class="buff-option" data-buff="starbreaker" data-player="2">
+                        <span class="buff-icon">⭐</span>
+                        <span class="buff-name">六芒星裁者</span>
+                    </div>
+                    <div class="buff-option" data-buff="boomerangthrower" data-player="2">
+                        <span class="buff-icon">🪃</span>
+                        <span class="buff-name">回旋镖投手</span>
+                    </div>
+                    <div class="buff-option" data-buff="goldshield" data-player="2">
+                        <span class="buff-icon">🛡️</span>
+                        <span class="buff-name">金盾战神</span>
+                    </div>
+                    <div class="buff-option" data-buff="bomber" data-player="2">
+                        <span class="buff-icon">💣</span>
+                        <span class="buff-name">炸弹兵</span>
+                    </div>
+                    <div class="buff-option" data-buff="ironfist" data-player="2">
+                        <span class="buff-icon">🥊</span>
+                        <span class="buff-name">铁拳宗师</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-button-container">
+            <button class="start-game-btn" id="startGameBtn">开始游戏</button>
+        </div>
+
+        <div class="version-history" id="versionHistory">
+            <div class="version-header">
+                <span class="version-icon">📝</span>
+                <h2>版本更新记录</h2>
+            </div>
+            <div class="version-content">
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.5</span>
+                        <span class="version-date">2026.5.20~5.24</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">优化对战界面，新增护盾值，使护盾机制更完善</span></li>
+                    </ul>
+                </div>
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.4</span>
+                        <span class="version-date">2026.5.13~5.19</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">平衡角色属性，优化随机buff，觉醒buff，修复大部分已知bug，确保游戏正常运行</span></li>
+                    </ul>
+                </div>
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.3</span>
+                        <span class="version-date">2026.5.13</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">新增角色：炸弹兵，铁拳宗师</span></li>
+                        <li><span class="change-green">修复部分bug</span></li>
+                    </ul>
+                </div>
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.2</span>
+                        <span class="version-date">2026.5.12</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">优化伤害与回复显示</span></li>
+                    </ul>
+                </div>
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.1</span>
+                        <span class="version-date">2026.5.11</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">平衡角色属性，完善随机buff</span></li>
+                    </ul>
+                </div>
+                <div class="version-item">
+                    <div class="version-title">
+                        <span class="version-tag">v1.0.0</span>
+                        <span class="version-date">2026.5.9</span>
+                    </div>
+                    <ul class="version-changes">
+                        <li><span class="change-green">优化了初始界面</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-base-stats" id="playerBaseStats">
+            <div class="stats-header">
+                <span class="stats-icon">📊</span>
+                <h2>玩家基础属性</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">生命值</span>
+                    <span class="stat-value">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">能量值</span>
+                    <span class="stat-value">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">基础移速</span>
+                    <span class="stat-value">300</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">子弹速度</span>
+                    <span class="stat-value">300</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">攻击伤害</span>
+                    <span class="stat-value">20</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">攻击消耗</span>
+                    <span class="stat-value">20能量</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">攻击CD</span>
+                    <span class="stat-value">1s</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">回复消耗</span>
+                    <span class="stat-value">50能量</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">回复量</span>
+                    <span class="stat-value">30</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">回复CD</span>
+                    <span class="stat-value">5s</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">暴击率</span>
+                    <span class="stat-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">暴击倍率</span>
+                    <span class="stat-value">2</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">防御力</span>
+                    <span class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">免伤率</span>
+                    <span class="stat-value">0%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-stats" style="display: none;">
+            <!-- 第一行：玩家名称、角色、随机buff、觉醒buff -->
+            <div class="stats-row stats-players">
+                <div class="player-cell player1-cell">
+                    <div class="player-icon player1-icon"></div>
+                    <span class="player-name">玩家一</span>
+                    <span class="player-role" id="player1Role">选择角色</span>
+                    <span class="player-buffs">
+                        <span class="random-buff" id="player1RandomBuff"></span>
+                        <span class="awakening-buff" id="player1AwakeningBuff"></span>
+                    </span>
+                </div>
+                <div class="divider">|</div>
+                <div class="player-cell player2-cell">
+                    <div class="player-icon player2-icon"></div>
+                    <span class="player-name">玩家二</span>
+                    <span class="player-role" id="player2Role">选择角色</span>
+                    <span class="player-buffs">
+                        <span class="random-buff" id="player2RandomBuff"></span>
+                        <span class="awakening-buff" id="player2AwakeningBuff"></span>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- 第二行：属性信息 -->
+            <div class="stats-row stats-attributes">
+                <div class="attributes-cell player1-attributes">
+                    <span class="attr-item"><span class="attr-label">攻击伤害:</span><span class="attr-value" id="player1AttackDamage">20</span><span class="attr-arrow" id="player1AttackDamageArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">攻击CD:</span><span class="attr-value" id="player1AttackCDVal">1.0s</span><span class="attr-arrow" id="player1AttackCDArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">回复CD:</span><span class="attr-value" id="player1HealCDVal">5.0s</span><span class="attr-arrow" id="player1HealCDArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">移速:</span><span class="attr-value" id="player1Speed">300</span><span class="attr-arrow" id="player1SpeedArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">暴击率:</span><span class="attr-value" id="player1CritRate">0%</span><span class="attr-arrow" id="player1CritRateArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">防御力:</span><span class="attr-value" id="player1Defense">0</span><span class="attr-arrow" id="player1DefenseArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">免伤率:</span><span class="attr-value" id="player1DamageReduction">0%</span><span class="attr-arrow" id="player1DamageReductionArrow"></span></span>
+                </div>
+                <div class="divider">|</div>
+                <div class="attributes-cell player2-attributes">
+                    <span class="attr-item"><span class="attr-label">攻击伤害:</span><span class="attr-value" id="player2AttackDamage">20</span><span class="attr-arrow" id="player2AttackDamageArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">攻击CD:</span><span class="attr-value" id="player2AttackCDVal">1.0s</span><span class="attr-arrow" id="player2AttackCDArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">回复CD:</span><span class="attr-value" id="player2HealCDVal">5.0s</span><span class="attr-arrow" id="player2HealCDArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">移速:</span><span class="attr-value" id="player2Speed">300</span><span class="attr-arrow" id="player2SpeedArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">暴击率:</span><span class="attr-value" id="player2CritRate">0%</span><span class="attr-arrow" id="player2CritRateArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">防御力:</span><span class="attr-value" id="player2Defense">0</span><span class="attr-arrow" id="player2DefenseArrow"></span></span>
+                    <span class="attr-item"><span class="attr-label">免伤率:</span><span class="attr-value" id="player2DamageReduction">0%</span><span class="attr-arrow" id="player2DamageReductionArrow"></span></span>
+                </div>
+            </div>
+            
+            <!-- 第三行：生命值 -->
+            <div class="stats-row stats-health">
+                <div class="stat-cell player1-health">
+                    <span class="stat-label">生命值</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill health-bar" id="player1HealthBar" style="width: 100%"></div>
+                    </div>
+                    <span class="stat-value" id="player1HealthValue">100</span>
+                </div>
+                <div class="divider">|</div>
+                <div class="stat-cell player2-health">
+                    <span class="stat-label">生命值</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill health-bar" id="player2HealthBar" style="width: 100%"></div>
+                    </div>
+                    <span class="stat-value" id="player2HealthValue">100</span>
+                </div>
+            </div>
+            
+            <!-- 第四行：能量 -->
+            <div class="stats-row stats-energy">
+                <div class="stat-cell player1-energy">
+                    <span class="stat-label">能量</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill energy-bar" id="player1EnergyBar" style="width: 100%"></div>
+                    </div>
+                    <span class="stat-value" id="player1EnergyValue">100</span>
+                </div>
+                <div class="divider">|</div>
+                <div class="stat-cell player2-energy">
+                    <span class="stat-label">能量</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill energy-bar" id="player2EnergyBar" style="width: 100%"></div>
+                    </div>
+                    <span class="stat-value" id="player2EnergyValue">100</span>
+                </div>
+            </div>
+            
+            <!-- 第五行：护盾值 -->
+            <div class="stats-row stats-shield">
+                <div class="stat-cell player1-shield">
+                    <span class="stat-label">护盾值</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill shield-bar" id="player1ShieldBar" style="width: 0%"></div>
+                    </div>
+                    <span class="stat-value" id="player1ShieldValue">0</span>
+                </div>
+                <div class="divider">|</div>
+                <div class="stat-cell player2-shield">
+                    <span class="stat-label">护盾值</span>
+                    <div class="stat-bar-container">
+                        <div class="bar-fill shield-bar" id="player2ShieldBar" style="width: 0%"></div>
+                    </div>
+                    <span class="stat-value" id="player2ShieldValue">0</span>
+                </div>
+            </div>
+        
+        <div class="game-area-wrapper" style="display: none;" id="gameAreaWrapper">
+            <div class="game-area">
+                <canvas id="gameCanvas"></canvas>
+                <div class="message-box" id="gameMessage"></div>
+                <div class="buff-indicator player1-buff-indicator" id="player1BuffIndicator"></div>
+                <div class="buff-indicator player2-buff-indicator" id="player2BuffIndicator"></div>
+                <div class="frenzy-overlay" id="frenzyOverlay"></div>
+            </div>
+        </div>
+        
+        <div class="controls-section" style="display: none;">
+            <div class="control-panel player1-controls">
+                <div class="control-title">
+                    <span>玩家一控制 (WASD)</span>
+                </div>
+                <div class="control-grid">
+                    <div class="control-key" data-key="KeyW">W</div>
+                    <div></div>
+                    <div></div>
+                    <div class="control-key" data-key="KeyA">A</div>
+                    <div class="control-key" data-key="KeyS">S</div>
+                    <div class="control-key" data-key="KeyD">D</div>
+                </div>
+                <div class="action-keys">
+                    <div class="action-key attack" data-key="KeyF">
+                        <div>攻击 (F)</div>
+                        <div class="key-label" id="player1AttackCost">消耗20能量</div>
+                        <div class="cooldown" id="player1AttackCD">就绪</div>
+                    </div>
+                    <div class="action-key heal" data-key="KeyG">
+                        <div>回复 (G)</div>
+                        <div class="key-label" id="player1HealCost">消耗50能量</div>
+                        <div class="cooldown" id="player1HealCD">就绪</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-panel player2-controls">
+                <div class="control-title">
+                    <span>玩家二控制 (方向键)</span>
+                </div>
+                <div class="control-grid">
+                    <div class="control-key" data-key="ArrowUp">↑</div>
+                    <div></div>
+                    <div></div>
+                    <div class="control-key" data-key="ArrowLeft">←</div>
+                    <div class="control-key" data-key="ArrowDown">↓</div>
+                    <div class="control-key" data-key="ArrowRight">→</div>
+                </div>
+                <div class="action-keys">
+                    <div class="action-key attack" data-key="KeyN">
+                        <div>攻击 (N)</div>
+                        <div class="key-label" id="player2AttackCost">消耗20能量</div>
+                        <div class="cooldown" id="player2AttackCD">就绪</div>
+                    </div>
+                    <div class="action-key heal" data-key="KeyM">
+                        <div>回复 (M)</div>
+                        <div class="key-label" id="player2HealCost">消耗50能量</div>
+                        <div class="cooldown" id="player2HealCD">就绪</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-info" style="display: none;">
+            <h3>游戏说明</h3>
+            <p>初始效果：生命值100，能量值100，攻击伤害20，攻击消耗20能量，攻击CD1秒，回复消耗50能量，回复量30，回复CD5秒，每秒回复2点能量。能量回复速度随时间递增。游戏限时取决于选择模式（120秒或180秒），若时间结束时双方都存活，血量高者获胜！游戏开始时满能量！</p>
+        </div>
+    </div>
+
+    <!-- 结算界面 -->
+    <!-- 保底机制提示模态框 -->
+    <div class="safety-mechanism-modal" id="safetyMechanismModal">
+        <div class="safety-mechanism-content">
+            <div class="safety-mechanism-text">保底机制触发！</div>
+        </div>
+    </div>
+
+    <!-- 明哲保身提示模态框 -->
+    <div class="safety-mechanism-modal" id="wisdomSelfPreservationModal">
+        <div class="safety-mechanism-content">
+            <div class="safety-mechanism-text">明哲保身触发！</div>
+        </div>
+    </div>
+
+    <!-- 觉醒buff选择界面 -->
+    <div class="awakening-buff-modal" id="awakeningBuffModal">
+        <div class="awakening-buff-content">
+            <div class="awakening-buff-header">
+                <h2>⚡ 觉醒时刻 ⚡</h2>
+                <p>游戏进行到120秒，请选择你们的觉醒BUFF！</p>
+            </div>
+            <div class="awakening-buff-panels">
+                <div class="awakening-buff-panel">
+                    <h3>玩家一选择</h3>
+                    <div class="awakening-buff-options" id="player1AwakeningOptions">
+                        <!-- 觉醒buff选项会动态生成 -->
+                    </div>
+                </div>
+                <div class="awakening-buff-panel player2">
+                    <h3>玩家二选择</h3>
+                    <div class="awakening-buff-options" id="player2AwakeningOptions">
+                        <!-- 觉醒buff选项会动态生成 -->
+                    </div>
+                </div>
+            </div>
+            <div class="awakening-buff-buttons">
+                <button class="awakening-buff-confirm-btn" id="awakeningBuffConfirmBtn">确认选择</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-header">
+                <h2 class="result-title">游戏结束</h2>
+                <div class="result-winner" id="resultWinner">玩家一获胜！</div>
+            </div>
+
+            <div class="result-stats">
+                <div class="result-stat-item">
+                    <div class="result-stat-title player1-stat-title">玩家一 (红色)</div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">最后血量:</span>
+                        <span class="result-stat-number" id="resultPlayer1Health">0</span>
+                    </div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">造成伤害:</span>
+                        <span class="result-stat-number" id="resultPlayer1Damage">0</span>
+                    </div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">回复总量:</span>
+                        <span class="result-stat-number" id="resultPlayer1Heal">0</span>
+                    </div>
+                    <div class="result-stat-value score-row">
+                        <span class="result-stat-label">总评分:</span>
+                        <span class="result-stat-number score-value" id="resultPlayer1Score">0</span>
+                    </div>
+                </div>
+
+                <div class="result-stat-item">
+                    <div class="result-stat-title player2-stat-title">玩家二 (蓝色)</div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">最后血量:</span>
+                        <span class="result-stat-number" id="resultPlayer2Health">0</span>
+                    </div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">造成伤害:</span>
+                        <span class="result-stat-number" id="resultPlayer2Damage">0</span>
+                    </div>
+                    <div class="result-stat-value">
+                        <span class="result-stat-label">回复总量:</span>
+                        <span class="result-stat-number" id="resultPlayer2Heal">0</span>
+                    </div>
+                    <div class="result-stat-value score-row">
+                        <span class="result-stat-label">总评分:</span>
+                        <span class="result-stat-number score-value" id="resultPlayer2Score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-duration">
+                <div class="result-duration-label">本局游戏时长</div>
+                <div class="result-duration-value" id="resultDuration">00:00</div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="result-btn result-btn-restart" id="resultRestartBtn">再来一局</button>
+                <button class="result-btn result-btn-menu" id="resultMenuBtn">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS 模块：按依赖顺序加载 -->
+    <script src="js/config.js"></script>
+    <script src="js/damage.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script src="js/buff-system.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game-loop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
